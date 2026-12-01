@@ -274,7 +274,7 @@ async function getAnswerFromModelText(ctx,question)
   try {
     // Запрос к модели
     const response = await groq.chat.completions.create({
-      model: "llama-prompt-guard-2-86m",
+      model: "meta-llama/llama-prompt-guard-2-22m",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         ...memory.get(chatId),
@@ -316,7 +316,7 @@ async function getAnswerFromModelPDF(question) {
 
     // Передаем контекст и релевантный текст в модель
     const response =await groq.chat.completions.create({
-      model: "llama-prompt-guard-2-86m",
+      model: "meta-llama/llama-prompt-guard-2-22m",
      messages: [
           { role: 'system', content: 'Ты ассистент, который помогает отвечать на вопросы по содержимому PDF.' },
           { role: 'user', content: question },

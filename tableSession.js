@@ -116,7 +116,7 @@ export async function tableSession(session,ctx,groq)
 async function askGroq(messages, tools, groq) {
   try {
     let response = await groq.chat.completions.create({
-      model: 'llama-prompt-guard-2-86m',
+      model: 'meta-llama/llama-prompt-guard-2-22m',
       messages,
       tools,
       tool_choice: 'auto',
@@ -149,7 +149,7 @@ async function askGroq(messages, tools, groq) {
 
       // 2️⃣ Второй вызов модели БЕЗ tools
       response = await groq.chat.completions.create({
-        model: 'llama-3.1-8b-instant',
+        model: 'meta-llama/llama-prompt-guard-2-22m',
         messages,
         temperature: 0.0,
         max_tokens: 1024

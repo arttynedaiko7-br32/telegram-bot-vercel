@@ -280,7 +280,7 @@ async function getAnswerFromModelText(ctx,question)
         ...memory.get(chatId),
       ],
       temperature: 0.3,
-      max_tokens: 1000,
+      max_tokens: 500,
     });
 
     console.log("Ответ от модели:", response);
@@ -324,7 +324,7 @@ async function getAnswerFromModelPDF(question) {
           ...conversationHistory,  // История сообщений
       ],
       temperature: 0.1,
-      max_tokens: 1000,
+      max_tokens: 500,
     });
     // Добавляем ответ в историю для сохранения контекста
     const answer = response.choices[0].message.content;

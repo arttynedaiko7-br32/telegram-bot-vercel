@@ -116,7 +116,7 @@ export async function tableSession(session,ctx,groq)
 async function askGroq(messages, tools, groq) {
   try {
     let response = await groq.chat.completions.create({
-      model: 'meta-llama/llama-prompt-guard-2-22m',
+      model: 'openai/gpt-oss-120b',
       messages,
       tools,
       tool_choice: 'auto',
